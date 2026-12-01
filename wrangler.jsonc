@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "el-tramo-clientes-pruebas",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "ENVIRONMENT": "staging"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "el-tramo-clientes-pruebas",
+      "migrations_dir": "drizzle","database_id": "448590b2-6311-494b-b79d-486287a66a69"
+    }
+  ]
+}

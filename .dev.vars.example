@@ -1,0 +1,4 @@
+# Completar únicamente en el formulario seguro de Cloudflare o en un archivo local ignorado.
+ADMIN_EMAIL=
+ACCESS_AUD=
+CUSTOMER_LINK_SECRET=

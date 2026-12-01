@@ -1,0 +1,33 @@
+{
+  "name": "el-tramo-clientes-pruebas",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --remote"
+  },
+  "devDependencies": {
+    "wrangler": "4.169.1"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Base exclusiva de pruebas. Conservá el nombre el-tramo-clientes-pruebas para separarla de producción."
+      },
+      "ADMIN_EMAIL": {
+        "description": "Correo exacto de la persona administradora, igual al permitido en Cloudflare Access."
+      },
+      "ACCESS_AUD": {
+        "description": "Application Audience (AUD) de la aplicación Access que protege /admin y /api/admin/*."
+      },
+      "CUSTOMER_LINK_SECRET": {
+        "description": "Secreto aleatorio de al menos 32 bytes, generado fuera del código. Guardalo únicamente como secreto de Cloudflare."
+      }
+    }
+  }
+}
